@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Desk Viewport, Camera Rig, 1920x1080 Canvas & Quiet HUD
+   ========================================================================== */
+
+.desk-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  /* Seamless extended wooden texture for non-16:9 screens */
+  background-color: #3d2415;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0) 45%, rgba(15, 8, 4, 0.45) 100%),
+    url('../assets/images/meja.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.camera-rig {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  margin-left: -960px;
+  margin-top: -540px;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.desk-stage {
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+}
+
+/* Layer 1: Background Meja */
+.desk-bg {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Layer 2: Soft Contact Shadows beneath physical objects */
+.desk-contact-shadows {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.contact-shadow {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(22, 11, 5, 0.44) 0%,
+    rgba(22, 11, 5, 0.18) 55%,
+    rgba(22, 11, 5, 0) 78%
+  );
+  filter: blur(12px);
+}
+
+.shadow-keyboard {
+  left: 498px;
+  top: -120px;
+  width: 735px;
+  height: 440px;
+  border-radius: 26px;
+  transform: rotate(4.2deg);
+}
+
+.shadow-kopi {
+  left: 1322px;
+  top: 66px;
+  width: 268px;
+  height: 268px;
+}
+
+.shadow-roti {
+  left: 1626px;
+  top: 298px;
+  width: 472px;
+  height: 472px;
+}
+
+.shadow-kertas {
+  left: 545px;
+  top: 438px;
+  width: 372px;
+  height: 512px;
+  border-radius: 12px;
+  transform: rotate(-6.5deg);
+}
+
+.shadow-buku {
+  left: 1052px;
+  top: 425px;
+  width: 448px;
+  height: 610px;
+  border-radius: 18px;
+  transform: rotate(13.5deg);
+}
+
+.shadow-pulpen {
+  left: 185px;
+  top: 695px;
+  width: 270px;
+  height: 66px;
+  transform: rotate(-44.5deg);
+}
+
+/* Layer 6B: Afternoon Window Mullion Shadow Overlay (bayangan.png) */
+.desk-shadow-overlay {
+  position: absolute;
+  inset: 0;
+  width: 1920px;
+  height: 1080px;
+  z-index: 35;
+  mix-blend-mode: multiply;
+  opacity: 0.56;
+  pointer-events: none;
+}
+
+/* Layer 8B: Quiet Editorial Top Bar & Subtle Hint */
+.desk-hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 45;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px clamp(18px, 3vw, 40px);
+  background: linear-gradient(
+    to bottom,
+    rgba(22, 13, 8, 0.72) 0%,
+    rgba(22, 13, 8, 0.34) 65%,
+    rgba(22, 13, 8, 0) 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+.desk-hud.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.hud-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hud-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #f9f1e2;
+  white-space: nowrap;
+}
+
+.hud-sep {
+  color: rgba(248, 241, 226, 0.45);
+}
+
+.hud-recipient {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(248, 241, 226, 0.82);
+  white-space: nowrap;
+}
+
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 2vw, 26px);
+  flex-shrink: 0;
+}
+
+.hud-link {
+  position: relative;
+  padding: 6px 2px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(248, 241, 226, 0.9);
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+.hud-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 7px;
+  height: 1px;
+  background: rgba(248, 241, 226, 0.72);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.22s var(--ease-editorial);
+}
+
+.hud-link:hover {
+  color: #ffffff;
+}
+
+.hud-link:hover::after,
+.hud-link[aria-pressed='true']::after {
+  transform: scaleX(1);
+}
+
+.desk-hint {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 44;
+  margin: 0;
+  padding: 7px 18px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-style: italic;
+  letter-spacing: 0.02em;
+  color: rgba(250, 243, 230, 0.9);
+  background: rgba(22, 13, 8, 0.56);
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+  pointer-events: none;
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity 0.45s ease;
+}
+
+.desk-hint.is-visible {
+  opacity: 1;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "A Letter & A Book For You",
+  "description": "An interactive vintage birthday desk experience for Hanis Mega Aulia featuring a handwritten letter and a 3D memory scrapbook.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
