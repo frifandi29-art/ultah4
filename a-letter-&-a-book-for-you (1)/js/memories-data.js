@@ -11,7 +11,7 @@ export const BOOK_PAGES = [
   {
     page: 1,
     photos: [
-      { photo: './hanis/1.jpg', tilt: '-2.2deg', tapeTilt: '-3deg' },
+      { photo: '/hanis/1.jpg', tilt: '-2.2deg', tapeTilt: '-3deg' },
       { photo: './hanis/2.jpg', tilt: '1.8deg', tapeTilt: '3deg' },
       { photo: './hanis/3.jpg', tilt: '1.5deg', tapeTilt: '-2deg' },
       { photo: './hanis/4.jpg', tilt: '-1.9deg', tapeTilt: '4deg' },
