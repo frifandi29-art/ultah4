@@ -1,0 +1,266 @@
+/* ==========================================================================
+   Individual Desk Objects (1920x1080 Coordinate System Matched to Reference)
+   Each object keeps its original 1920x1080 PNG intact inside a tight hitbox.
+   ========================================================================== */
+
+.desk-object {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.desk-asset {
+  position: absolute;
+  max-width: none;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. Keyboard (Top Center, tilted +4.2deg)
+   Source bbox: x=229, y=100, w=1365, h=850
+   -------------------------------------------------------------------------- */
+.obj-keyboard {
+  left: 483.8px;
+  top: -155.5px;
+  width: 748.4px;
+  height: 466.1px;
+  z-index: 10;
+  transform: rotate(4.2deg);
+}
+
+.obj-keyboard .desk-asset {
+  width: 140.6593%;
+  height: 127.0588%;
+  left: -16.7766%;
+  top: -11.7647%;
+}
+
+/* --------------------------------------------------------------------------
+   2. Kopi (Upper Right of Keyboard)
+   Source bbox: x=489, y=108, w=822, h=893
+   -------------------------------------------------------------------------- */
+.obj-kopi {
+  left: 1303.5px;
+  top: 47.2px;
+  width: 273px;
+  height: 296.6px;
+  z-index: 11;
+  transform: rotate(0deg);
+}
+
+.obj-kopi .desk-asset {
+  width: 233.5766%;
+  height: 120.9406%;
+  left: -59.4891%;
+  top: -12.0941%;
+}
+
+/* --------------------------------------------------------------------------
+   3. Roti & Piring (Middle Right Edge, tilted -11deg)
+   Source bbox: x=438, y=51, w=1044, h=1029
+   -------------------------------------------------------------------------- */
+.obj-roti {
+  left: 1611.1px;
+  top: 285px;
+  width: 479.8px;
+  height: 472.9px;
+  z-index: 12;
+  transform: rotate(-11deg);
+}
+
+.obj-roti .desk-asset {
+  width: 183.908%;
+  height: 104.9563%;
+  left: -41.954%;
+  top: -4.9563%;
+}
+
+/* --------------------------------------------------------------------------
+   4. Tanaman Dekorasi — Top Left Corner
+   Source bbox: x=462, y=67, w=992, h=950
+   -------------------------------------------------------------------------- */
+.obj-plant-tl {
+  left: -187.7px;
+  top: -175.7px;
+  width: 565.4px;
+  height: 541.5px;
+  z-index: 14;
+  transform: rotate(-6deg);
+}
+
+.obj-plant-tl .desk-asset,
+.obj-plant-br .desk-asset {
+  width: 193.5484%;
+  height: 113.6842%;
+  left: -46.5726%;
+  top: -7.0526%;
+}
+
+/* --------------------------------------------------------------------------
+   5. Tanaman Dekorasi — Bottom Right Corner
+   -------------------------------------------------------------------------- */
+.obj-plant-br {
+  left: 1577.1px;
+  top: 793.3px;
+  width: 525.8px;
+  height: 503.5px;
+  z-index: 15;
+  transform: rotate(162deg);
+}
+
+/* --------------------------------------------------------------------------
+   6. Kertas Surat (Left-Center Primary Interactive Object)
+   Source bbox: x=576, y=15, w=757, h=1037
+   -------------------------------------------------------------------------- */
+.obj-kertas {
+  left: 531.8px;
+  top: 424.5px;
+  width: 380.4px;
+  height: 521.1px;
+  z-index: 20;
+  transform: rotate(-6.5deg);
+  transition: filter 0.25s ease;
+}
+
+.obj-kertas .desk-asset {
+  width: 253.6328%;
+  height: 104.1466%;
+  left: -76.0898%;
+  top: -1.4465%;
+}
+
+/* Subtle miniature ink lines on the desk letter so it reads as a written letter */
+.desk-paper-preview {
+  position: absolute;
+  left: 14%;
+  right: 13%;
+  top: 13%;
+  bottom: 14%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: none;
+  opacity: 0.56;
+}
+
+.desk-paper-salutation {
+  font-family: var(--font-hand);
+  font-size: 20px;
+  font-weight: 600;
+  color: #463224;
+  letter-spacing: 0.01em;
+}
+
+.desk-paper-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.desk-paper-lines span {
+  display: block;
+  height: 1.5px;
+  background: rgba(70, 50, 36, 0.34);
+  border-radius: 2px;
+}
+
+.desk-paper-lines span:nth-child(2) { width: 92%; }
+.desk-paper-lines span:nth-child(3) { width: 96%; }
+.desk-paper-lines span:nth-child(4) { width: 84%; }
+.desk-paper-lines span:nth-child(5) { width: 93%; }
+.desk-paper-lines span:nth-child(6) { width: 78%; }
+.desk-paper-lines span:nth-child(7) { width: 58%; }
+
+.desk-paper-sign {
+  margin-top: auto;
+  align-self: flex-end;
+  font-family: var(--font-hand);
+  font-size: 18px;
+  color: #463224;
+}
+
+/* --------------------------------------------------------------------------
+   7. Buku Kenangan (Right-Center Primary Interactive Object)
+   Source bbox: x=574, y=31, w=759, h=1036
+   -------------------------------------------------------------------------- */
+.obj-buku {
+  left: 1037.3px;
+  top: 409.9px;
+  width: 457.4px;
+  height: 624.3px;
+  z-index: 22;
+  transform: rotate(13.5deg);
+  transition: filter 0.25s ease;
+}
+
+.obj-buku .desk-asset {
+  width: 252.9644%;
+  height: 104.2471%;
+  left: -75.6258%;
+  top: -2.9923%;
+}
+
+/* --------------------------------------------------------------------------
+   8. Pulpen (Left of Letter, tilted -13.4deg -> 44.5deg diagonal)
+   Source bbox: x=219, y=101, w=1330, h=815
+   -------------------------------------------------------------------------- */
+.obj-pulpen {
+  left: 147.9px;
+  top: 629.4px;
+  width: 312.2px;
+  height: 191.3px;
+  z-index: 25;
+  transform: rotate(-13.4deg);
+}
+
+.obj-pulpen .desk-asset {
+  width: 144.3609%;
+  height: 132.5153%;
+  left: -16.4662%;
+  top: -12.3926%;
+}
+
+/* --------------------------------------------------------------------------
+   Layer 7: Interactive Hitboxes & Quiet Hover Whisper
+   -------------------------------------------------------------------------- */
+.object-hitbox {
+  position: absolute;
+  inset: 4% 5%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.object-whisper {
+  padding: 6px 14px;
+  border-radius: 4px;
+  background: rgba(24, 15, 9, 0.84);
+  color: #f9f1e2;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.22s ease, transform 0.22s var(--ease-editorial);
+  pointer-events: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+
+.obj-kertas:hover .object-whisper,
+.obj-kertas:focus-within .object-whisper,
+.obj-buku:hover .object-whisper,
+.obj-buku:focus-within .object-whisper {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.obj-kertas:hover,
+.obj-buku:hover {
+  filter: drop-shadow(0 16px 26px rgba(15, 8, 3, 0.34));
+}

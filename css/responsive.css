@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Responsive Design (Laptop, Tablet, Smartphone)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hud-recipient,
+  .hud-sep {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .desk-hud {
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .hud-title {
+    font-size: 1rem;
+  }
+
+  .hud-actions {
+    gap: 12px;
+  }
+
+  .hud-link {
+    font-size: 0.78rem;
+  }
+
+  .desk-hint {
+    bottom: 12px;
+    font-size: 0.74rem;
+    padding: 6px 12px;
+    max-width: calc(100vw - 24px);
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Letter fits cleanly in one sheet on portrait phones */
+  .letter-sheet {
+    --sheet-h: calc(100dvh - 82px);
+    --sheet-w: min(94vw, calc(var(--sheet-h) * 725 / 1005));
+    width: var(--sheet-w);
+    height: calc(var(--sheet-w) * 1005 / 725);
+  }
+
+  .letter-content {
+    padding: 14px 16px 12px;
+  }
+
+  .letter-salutation {
+    font-size: clamp(0.84rem, 3.3vw, 1.04rem);
+  }
+
+  .letter-closing {
+    font-size: clamp(0.72rem, 2.6vw, 0.88rem);
+  }
+
+  /* Single Portrait Page Mode on Narrow Smartphones (Same 727:1004 Portrait Size!) */
+  .book-shell {
+    --page-w: min(84vw, calc(66dvh * 727 / 1004), 380px);
+    --page-h: calc(var(--page-w) * 1004 / 727);
+    width: var(--page-w);
+    height: var(--page-h);
+  }
+
+  .book-spread {
+    inset: 4px 6px;
+    grid-template-columns: 1fr;
+  }
+
+  .book-page-left,
+  .book-board-left,
+  .book-spine-crease,
+  .book-edge-left {
+    display: none;
+  }
+
+  .book-board-right {
+    left: -6px;
+    right: -6px;
+    border-radius: 10px;
+  }
+
+  .book-page-right {
+    border-radius: 4px;
+    box-shadow: inset 12px 0 22px -14px rgba(48, 28, 12, 0.25);
+  }
+
+  .book-front-cover {
+    left: 0;
+    width: 100%;
+  }
+
+  .book-controls {
+    max-width: var(--page-w);
+    gap: 8px;
+  }
+
+  .book-nav-btn {
+    padding: 8px 12px;
+    font-size: 0.78rem;
+  }
+
+  .book-chapter-dots {
+    gap: 6px;
+  }
+
+  .chapter-dot {
+    width: 8px;
+    height: 8px;
+  }
+}
